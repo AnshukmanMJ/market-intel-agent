@@ -1,0 +1,20 @@
+[
+  {
+    "target_company": "Salesforce",
+    "query": "Analyze Salesforce competitive position in CRM market vs Microsoft Dynamics and HubSpot",
+    "research_scope": ["financials", "competitors", "news"],
+    "expected_agents": ["sec_analyst", "web_researcher", "sentiment_analyst"]
+  },
+  {
+    "target_company": "OpenAI",
+    "query": "Assess OpenAI's IP strategy and competitive moat in foundation model market",
+    "research_scope": ["patents", "competitors", "news"],
+    "expected_agents": ["patent_scout", "web_researcher", "sentiment_analyst"]
+  },
+  {
+    "target_company": "NVIDIA",
+    "query": "Evaluate NVIDIA's data center GPU competitive landscape and financial trajectory",
+    "research_scope": ["financials", "patents", "competitors"],
+    "expected_agents": ["sec_analyst", "patent_scout", "web_researcher"]
+  }
+]

@@ -1,0 +1,20 @@
+# Dev tool internals (not project code)
+.claude/
+CLAUDE.md
+
+# Python
+.env
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Frontend
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+frontend/.env.local
+frontend/.env.*.local
