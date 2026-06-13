@@ -317,6 +317,20 @@ All settings are read from `.env` via `pydantic-settings`:
 
 ---
 
+## Demo ScreenShots + Deployment
+Project is deployed with render(postgres and redis)+vercel.
+Project is live at: https://market-intel-agent-navy.vercel.app/
+
+(Takes a bit of time to fetch for complex queries)
+
+Screenshots for reference:
+<img width="1099" height="816" alt="Screenshot 2026-06-13 at 13 02 35" src="https://github.com/user-attachments/assets/efb7f235-2606-4ecc-a6d8-cf2b6ecf96d1" />
+<img width="1066" height="665" alt="Screenshot 2026-06-13 at 13 04 25" src="https://github.com/user-attachments/assets/0824db7a-f8f7-476c-8293-e0993547148d" />
+<img width="2326" height="1224" alt="Screenshot 2026-06-13 at 13 14 06 - Edited" src="https://github.com/user-attachments/assets/3be00841-883b-4999-948c-ef236b764013" />
+
+
+---
+
 ## License
 
 MIT
