@@ -50,7 +50,7 @@ async def report_synthesizer_node(state: GlobalAgentState) -> GlobalAgentState:
     turns = state["agent_turns"].get(agent_name, 0) + 1
     if turns > settings.max_subagent_turns:
         log.warning("report_synthesizer.max_turns", turns=turns)
-        return {**state, "current_agent": agent_name}
+        return {"current_agent": agent_name}
 
     target = state["target_company"]
     query = state["query"]
@@ -100,7 +100,6 @@ async def report_synthesizer_node(state: GlobalAgentState) -> GlobalAgentState:
 
     log.info("report_synthesizer.complete", report_length=len(final_report), citations=len(citations))
     return {
-        **state,
         "final_report": final_report,
         "citations": citations,
         "agent_findings": new_findings,

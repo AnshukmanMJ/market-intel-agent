@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import operator
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Literal, Optional
+from typing import Annotated, Any, Dict, List, Literal, Optional
 
 from langchain_core.messages import BaseMessage
 from typing_extensions import TypedDict
@@ -65,8 +66,8 @@ class GlobalAgentState(TypedDict):
     status: Literal["running", "completed", "failed", "max_turns_exceeded"]
 
     # Data accumulation
-    messages: List[BaseMessage]
-    tool_outputs: List[ToolResult]
+    messages: Annotated[List[BaseMessage], operator.add]
+    tool_outputs: Annotated[List[ToolResult], operator.add]
     agent_findings: Dict[str, AgentFinding]
 
     # Guardrails
@@ -75,7 +76,7 @@ class GlobalAgentState(TypedDict):
 
     # Output
     final_report: Optional[str]
-    citations: List[Citation]
+    citations: Annotated[List[Citation], operator.add]
     run_metadata: RunMetadata
 
 

@@ -32,7 +32,7 @@ async def supervisor_node(state: GlobalAgentState) -> GlobalAgentState:
     turns = state["supervisor_turns"] + 1
     if turns > settings.max_supervisor_turns:
         log.warning("supervisor.max_turns_exceeded", turns=turns)
-        return {**state, "supervisor_turns": turns, "status": "max_turns_exceeded"}
+        return {"supervisor_turns": turns, "status": "max_turns_exceeded"}
 
     llm = ChatOpenAI(
         model=settings.supervisor_model,
@@ -79,4 +79,4 @@ async def supervisor_node(state: GlobalAgentState) -> GlobalAgentState:
         next_agent = raw if raw in pending_agents else pending_agents[0]
 
     log.info("supervisor.dispatch", next_agent=next_agent, turn=turns)
-    return {**state, "supervisor_turns": turns, "current_agent": next_agent}
+    return {"supervisor_turns": turns, "current_agent": next_agent}

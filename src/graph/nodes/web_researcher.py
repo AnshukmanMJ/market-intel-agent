@@ -30,7 +30,7 @@ async def web_researcher_node(state: GlobalAgentState) -> GlobalAgentState:
     turns = state["agent_turns"].get(agent_name, 0) + 1
     if turns > settings.max_subagent_turns:
         log.warning("web_researcher.max_turns", turns=turns)
-        return {**state, "current_agent": agent_name}
+        return {"current_agent": agent_name}
 
     target = state["target_company"]
     query = state["query"]
@@ -79,8 +79,7 @@ async def web_researcher_node(state: GlobalAgentState) -> GlobalAgentState:
     )
 
     new_findings = {**state["agent_findings"], agent_name: finding}
-    new_tool_outputs = list(state["tool_outputs"]) + tool_results
     new_agent_turns = {**state["agent_turns"], agent_name: turns}
 
     log.info("web_researcher.complete", tools_used=len(tool_results), successful=len(successful))
-    return {**state, "agent_findings": new_findings, "tool_outputs": new_tool_outputs, "agent_turns": new_agent_turns}
+    return {"agent_findings": new_findings, "tool_outputs": tool_results, "agent_turns": new_agent_turns}

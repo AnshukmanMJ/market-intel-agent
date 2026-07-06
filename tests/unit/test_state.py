@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import operator
 import uuid
+from typing import get_args, get_type_hints
 
 import pytest
 
@@ -38,3 +40,29 @@ def test_state_is_typed_dict() -> None:
     assert isinstance(state, dict)
     assert "query" in state
     assert "tool_outputs" in state
+
+
+def test_tool_outputs_has_add_reducer() -> None:
+    hints = get_type_hints(GlobalAgentState, include_extras=True)
+    args = get_args(hints["tool_outputs"])
+    assert args[1] is operator.add
+
+
+def test_citations_has_add_reducer() -> None:
+    hints = get_type_hints(GlobalAgentState, include_extras=True)
+    args = get_args(hints["citations"])
+    assert args[1] is operator.add
+
+
+def test_messages_has_add_reducer() -> None:
+    hints = get_type_hints(GlobalAgentState, include_extras=True)
+    args = get_args(hints["messages"])
+    assert args[1] is operator.add
+
+
+def test_reducer_appends_tool_outputs() -> None:
+    hints = get_type_hints(GlobalAgentState, include_extras=True)
+    reducer = get_args(hints["tool_outputs"])[1]
+    a = [ToolResult(tool_name="a", query="q1", success=True)]
+    b = [ToolResult(tool_name="b", query="q2", success=True)]
+    assert reducer(a, b) == a + b
