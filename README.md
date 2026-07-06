@@ -16,7 +16,6 @@
 This project is a hands-on implementation of the patterns and principles from **[Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/)** (O'Reilly). It translates the book's theoretical frameworks into a fully operational system — covering multi-agent topology design, structured state machines, tool-augmented reasoning, dual-layer memory architecture, and LLM-as-judge evaluation.
 
 The system answers the question: *"What does it take to build a real multi-agent pipeline that is reliable, observable, and actually ships?"*
-(P.S. This was a long term project that I had been working on for the past 3-4 months, properly documenting and writing code instead of my usual github works that are not presented properly. My frontend was much of a copy that I had already used for many different projects so excuse me for the old UI. Also I ended up using GlobalDict, which takes up memory in every hop to query, which I should have done with Annotated in LangChain. And first project with docker as such, so open for suggestions to improve on.)
 
 ---
 

@@ -51,7 +51,7 @@ async def guardrails_node(state: GlobalAgentState) -> GlobalAgentState:
         )
         failures = state["guardrail_failures"] + 1
         new_status = "failed" if failures >= MAX_GUARDRAIL_FAILURES else state["status"]
-        return {**state, "last_guardrail_result": result, "guardrail_failures": failures, "status": new_status}
+        return {"last_guardrail_result": result, "guardrail_failures": failures, "status": new_status}
 
     llm = ChatOpenAI(
         model=settings.guardrails_model,
@@ -120,4 +120,4 @@ async def guardrails_node(state: GlobalAgentState) -> GlobalAgentState:
         new_status = "failed"
 
     log.info("guardrails.result", agent=agent_name, passed=result.passed, avg=_avg_score(result))
-    return {**state, "last_guardrail_result": result, "guardrail_failures": failures, "status": new_status}
+    return {"last_guardrail_result": result, "guardrail_failures": failures, "status": new_status}
